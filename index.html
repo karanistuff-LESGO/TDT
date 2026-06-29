@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: red;
+   text-align: center;
+        }
+
+        h1 {
+            color: white;
+        }
+
+        button {
+            margin: 5px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            color :white;
+
+        }
+
+    </style>
+</head>
+<body>
+    <h1> my delivary traker </h1>
+    <button onclick="saveorder()">save order</button>
+    <button onclick="startorder()">start order</button>
+
+    <div>JSON text: <span id="jsonText"></span></div>
+    <div>Order Status: <span id="orderStatus"></span></div>
+    <div> loaded item: <span id="loadedItem"></span></div>
+    <div> result : <span id="result"></span></div>
+    <div> loaded price : <span id="loadedPrice"></span></div>
+
+
+    <script>
+        let order = {
+            item: "Pizza",
+            price: 10.99,
+            status: "pending"
+        };
+
+        function saveorder() {
+            let jsontext = JSON.stringify(order);
+            let loaderitem = JSON.parse(jsontext);
+            document.getElementById("jsonText").innerText = jsontext;
+            document.getElementById("loadedItem").innerText = loaderitem.item;
+            document.getElementById("loadedPrice").innerText = "$" + loaderitem.price.toFixed(2);
+            document.getElementById("orderStatus").innerText = loaderitem.status;
+        }
+
+        function delay(ms) {
+            return new Promise(function (reslove) {
+                setTimeout(reslove, ms);
+            });
+        }
+
+
+        async function startorder() {
+            document.getElementById("orderStatus").innerText = "Order is being prepared...";
+            await delay(2000);
+            document.getElementById("orderStatus").innerText = "Order is ready for delivery!";
+            await delay(2000);
+            document.getElementById("orderStatus").innerText = "Order has been delivered!";
+        }
+
+        
+
+
+
+
+
+
+
+
+
+    </script>
+</body>
+</html>
